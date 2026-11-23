@@ -70,7 +70,8 @@ curl -sSL -o zabbix-7.0.32.tar.gz \
   https://cdn.zabbix.com/zabbix/sources/stable/7.0/zabbix-7.0.32.tar.gz
 curl -sSL -o zabbix-7.0.32.tar.gz.sha256 \
   https://cdn.zabbix.com/zabbix/sources/stable/7.0/zabbix-7.0.32.tar.gz.sha256
-sha256sum -c zabbix-7.0.32.tar.gz.sha256   # must print "OK" before extracting
+# the published .sha256 holds only the hash (no file name), so `sha256sum -c <file>` cannot read it
+echo "$(cat zabbix-7.0.32.tar.gz.sha256)  zabbix-7.0.32.tar.gz" | sha256sum -c -   # must print "OK" before extracting
 tar -xzf zabbix-7.0.32.tar.gz -C sources/
 ```
 
