@@ -1,10 +1,10 @@
-# Zabbix 7.0 Custom (EOL-Free, SAST/SCA-Clean)
+# Zabbix 7.0 Custom (SAST/SCA-Clean)
 
-Zabbix 7.0 is nearing its official support end-of-life, and its upstream
-container images have stopped receiving updates — known vulnerabilities are
-no longer being patched upstream. This project builds Zabbix 7.0 from source,
-applies the fixes needed to pass SAST/SCA scanning, and repackages it as a
-custom, continuously rebuildable set of container images —
+The official `zabbix/zabbix-*` container images are updated slowly, so known
+vulnerabilities in their base images and bundled libraries can stay unpatched
+for a long time. This project builds Zabbix 7.0 from source, applies the fixes
+needed to pass SAST/SCA scanning, and repackages it as a custom, continuously
+rebuildable set of container images —
 `zabbix-server`, `zabbix-web`, `zabbix-agent2`, and `zabbix-proxy` — staying
 config/behavior compatible with the official `zabbix/zabbix-*` images.
 MySQL is the only supported backend for the main database; `zabbix-proxy` is
@@ -12,6 +12,10 @@ the one exception, since its own local buffer database may use SQLite3, same
 as the official image of that name — it never touches the main MySQL
 database. Zabbix itself stays on the 7.0.x line; only the base images and
 this project's own build/scan/publish tooling are actively maintained.
+
+Zabbix 7.0 is an LTS release and is still supported upstream: full support
+runs until June 30, 2027 and limited support until June 30, 2029 (see
+[Zabbix Life Cycle and Release Policy](https://www.zabbix.com/life_cycle_and_release_policy)).
 
 The Zabbix 7.0 source tree is vendored at `sources/zabbix-7.0.32/` (see
 "Adding the Zabbix source" below for provenance and how to update it to a
@@ -384,8 +388,8 @@ access only.
 ## Ongoing maintenance
 
 The base image (Alpine) is rebuilt and rescanned periodically, not just once
-at first release — this project exists specifically because the official
-images stopped receiving these updates, so this practice is required, not
+at first release — this project exists specifically because fixes can take
+a long time to reach the official images, so this practice is required, not
 optional. The release gate always checks against the current CVE database
 at gate-evaluation time rather than relying on scan results from whenever
 the image was originally built.
